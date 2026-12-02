@@ -13,7 +13,7 @@
 
 #include "Utils/Measures/MeasuresBasic.cuh"
 
-#include "Interactor/AFM/AFM/SphericalTip.cu"
+#include "Interactor/AFM/AFMInteractor.cuh"
 
 namespace uammd{
 namespace structured{
@@ -24,7 +24,7 @@ class AFMMeasure: public SimulationStepBase_EnergyForceTorque{
 
   int batchId;
 
-  std::shared_ptr<Interactor::AFMInteractor<Potentials::AFM::SphericalTip>> afm;
+  std::shared_ptr<Interactor::AFMInteractorBase> afm;
 
   std::shared_ptr<ParticleGroup> tip;
   std::shared_ptr<ParticleGroup> sample;
@@ -99,18 +99,16 @@ public:
 
       InputEntryManager::entryInfo interactorInfo = this->topology->getInteractorInfo(interactorName);
 
-      std::string type    = interactorInfo.entryType;
-      std::string subType = interactorInfo.entrySubType;
+      std::string type = interactorInfo.entryType;
 
       if(type == "AFM"){
         //Check if afm interactor is already set
         if(afm){
           System::log<System::CRITICAL>("[AFMMeasure] More than one AFM interactor found!");
         } else {
-          if(subType == "SphericalTip"){
-            afm = std::dynamic_pointer_cast<Interactor::AFMInteractor<Potentials::AFM::SphericalTip>>(interactor.second);
-          } else {
-            System::log<System::CRITICAL>("[AFMMeasure] Unknown AFM interactor subtype!");
+          afm = std::dynamic_pointer_cast<Interactor::AFMInteractorBase>(interactor.second);
+          if(!afm){
+            System::log<System::CRITICAL>("[AFMMeasure] The AFM interactor has an unexpected type!");
           }
         }
       }

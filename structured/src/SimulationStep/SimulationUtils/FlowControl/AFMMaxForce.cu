@@ -6,7 +6,7 @@
 #include "SimulationStep/SimulationStep.cuh"
 #include "SimulationStep/SimulationStepFactory.cuh"
 
-#include "Interactor/AFM/AFM/SphericalTip.cu"
+#include "Interactor/AFM/AFMInteractor.cuh"
 
 namespace uammd{
 namespace structured{
@@ -15,7 +15,7 @@ namespace SimulationUtils{
 
 class AFMMaxForce: public SimulationStepBase{
 
-  std::shared_ptr<Interactor::AFMInteractor<Potentials::AFM::SphericalTip>> afm;
+  std::shared_ptr<Interactor::AFMInteractorBase> afm;
   std::shared_ptr<ParticleGroup> tip;
 
   int batchNumber;
@@ -57,18 +57,16 @@ public:
 
       InputEntryManager::entryInfo interactorInfo = this->topology->getInteractorInfo(interactorName);
 
-      std::string type    = interactorInfo.entryType;
-      std::string subType = interactorInfo.entrySubType;
+      std::string type = interactorInfo.entryType;
 
       if(type == "AFM"){
         //Check if afm interactor is already set
         if(afm){
           System::log<System::CRITICAL>("[AFMMaxForce] More than one AFM interactor found!");
         } else {
-          if(subType == "SphericalTip"){
-            afm = std::dynamic_pointer_cast<Interactor::AFMInteractor<Potentials::AFM::SphericalTip>>(interactor.second);
-          } else {
-            System::log<System::CRITICAL>("[AFMMaxForce] Unknown AFM interactor subtype!");
+          afm = std::dynamic_pointer_cast<Interactor::AFMInteractorBase>(interactor.second);
+          if(!afm){
+            System::log<System::CRITICAL>("[AFMMaxForce] The AFM interactor has an unexpected type!");
           }
         }
       }

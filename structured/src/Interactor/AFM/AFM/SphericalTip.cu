@@ -31,19 +31,10 @@ namespace AFM{
 
         struct StorageData {};
 
-        struct AFMParameters {
+        struct AFMParameters: public Interactor::AFMParametersBase{
 
             real  epsilon;
             real  sigma;
-
-            real  K;
-            real  Kxy;
-
-            real  tipVelocity;
-
-            real3  startChipPosition;
-            ullint indentationStartStep;
-            ullint indentationBackwardStep;
         };
 
         //Computational data getter
