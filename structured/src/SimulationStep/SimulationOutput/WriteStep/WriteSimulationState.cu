@@ -7,6 +7,7 @@
 #include "SimulationStep/SimulationStepFactory.cuh"
 
 #include "Utils/Output/Output.cuh"
+#include "Utils/Backup/Backup.cuh"
 
 #include "Interactor/PatchyParticles/PatchyParticlesInteractor.cuh"
 
@@ -119,7 +120,8 @@ class WriteStep: public SimulationStepBase{
                         } else {
                             outputFilePath = outputFilePath + "." + outputFormat;
                             if(!append){
-                                outputFile.open(outputFilePath);
+                                //If restarting from a backup, the previous file is continued
+                                Backup::openFile(this->sys,outputFilePath,outputFile);
                             } else {
                                 outputFile.open(outputFilePath,std::ios_base::app);
                             }
