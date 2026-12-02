@@ -801,3 +801,22 @@ index 5b42453..1c68172 100644
  
      Logging::log<Logging::EXCEPTION>(std::string(level,' ') + "level " +
  				     std::to_string(level) + " exception: " + e.what());
+diff --git a/src/Integrator/Hydro/BDHI_quasi2D.cu b/src/Integrator/Hydro/BDHI_quasi2D.cu
+index 72a9c8b..a72463c 100644
+--- a/src/Integrator/Hydro/BDHI_quasi2D.cu
++++ b/src/Integrator/Hydro/BDHI_quasi2D.cu
+@@ -205,12 +205,12 @@ namespace uammd{
+     template<class HydroKernel>
+     void BDHI2D<HydroKernel>::resetContainers(){
+       sys->log<System::DEBUG2>("[BDHI::BDHI2D] Setting vels to zero...");
+       thrust::fill(thrust::cuda::par.on(st2), particleVels.begin(), particleVels.end(), real2());
+       if(interactors.size() > 0 or (hydroKernel->hasThermalDrift() and temperature > 0)){
+-	thrust::fill(thrust::cuda::par.on(st), gridVels.begin(), gridVels.end(), typename decltype(gridVels)::value_type());
++	thrust::fill(thrust::cuda::par.on(st), gridVels.begin(), gridVels.end(), real2{});
+       }
+       if(interactors.size() > 0 or temperature > 0){
+-	thrust::fill(thrust::cuda::par.on(st), gridVelsFourier.begin(), gridVelsFourier.end(), typename decltype(gridVelsFourier)::value_type());
++	thrust::fill(thrust::cuda::par.on(st), gridVelsFourier.begin(), gridVelsFourier.end(), cufftComplex2{});
+       }
+       auto force = pd->getForce(access::location::gpu, access::mode::write);
+       thrust::fill(thrust::cuda::par.on(st2), force.begin(), force.end(), real4());
