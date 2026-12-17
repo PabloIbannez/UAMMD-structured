@@ -5,7 +5,7 @@ namespace structured{
 
     void ExtendedSystem::loadSimulationInformation(std::string entryName){
 
-        std::vector<std::string> infoPath = path;
+        infoPath = path;
         infoPath.push_back(entryName);
 
         auto data = input->getDataEntry(infoPath);
@@ -134,11 +134,14 @@ namespace structured{
 
         System::log<System::DEBUG1>("[ExtendedSystem] (%s) Updating input backup",this->path.back().c_str());
 
-        auto data = this->input->getDataEntry(backupPath);
+        //The seed is read from the information entry
+        auto info = this->input->getDataEntry(infoPath);
 
-        data.template setParameter<ullint>("seed",seed);
+        info.template setParameter<ullint>("seed",seed);
 
         if(saveBackup){
+            auto data = this->input->getDataEntry(backupPath);
+
             data.template setParameter<bool>("restartedFromBackup",restartedFromBackup);
             data.template setParameter<ullint>("lastBackupStep",lastBackupStep);
         }

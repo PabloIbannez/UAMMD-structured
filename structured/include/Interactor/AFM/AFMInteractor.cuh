@@ -83,8 +83,32 @@ namespace Interactor{
 
     }
 
+    //Parameters that all the AFM types have
+    struct AFMParametersBase{
+
+        real  K;
+        real  Kxy;
+
+        real  tipVelocity;
+
+        real3  startChipPosition;
+        ullint indentationStartStep;
+        ullint indentationBackwardStep;
+    };
+
+    //Base of all the AFM interactors, whatever their type is
+    class AFMInteractorBase: public Interactor{
+
+        public:
+
+            AFMInteractorBase(std::shared_ptr<ParticleGroup> pg,
+                              std::string name):Interactor(pg,name){}
+
+            virtual std::vector<AFMParametersBase> getAFMParameters() = 0;
+    };
+
     template<class AFMType>
-    class AFMInteractor: public Interactor{
+    class AFMInteractor: public AFMInteractorBase{
 
         private:
 
@@ -233,7 +257,7 @@ namespace Interactor{
             AFMInteractor(std::shared_ptr<GlobalData>    gd,
                           std::shared_ptr<ParticleGroup> pg,
                           DataEntry& data,
-                          std::string name):Interactor(pg,"AFMInteractor: \"" +name+"\""),
+                          std::string name):AFMInteractorBase(pg,"AFMInteractor: \"" +name+"\""),
                                             gd(gd){
 
                 afm = std::make_shared<AFMType>(gd,pg,data);
@@ -445,8 +469,8 @@ namespace Interactor{
             std::shared_ptr<AFMType> getAFM(){
                 return afm;
             }
-            std::vector<AFMParameters> getAFMParameters(){
-                return std::vector<AFMParameters>(afmParam_h.begin(),afmParam_h.end());
+            std::vector<AFMParametersBase> getAFMParameters() override {
+                return std::vector<AFMParametersBase>(afmParam_h.begin(),afmParam_h.end());
             }
 
             void sum(Computables comp,cudaStream_t st) override {

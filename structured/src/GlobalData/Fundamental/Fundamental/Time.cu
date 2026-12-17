@@ -39,8 +39,11 @@ namespace Fundamental{
             double getSimulationTime() override{return simulationTime;}
 
             void setCurrentStep(ullint newStep)              override{currentStep     = newStep;}
-            void setTimeStep(double newTimeStep)             override{timeStep        = newTimeStep;
-                                                                      nTimeSteps     += 1;}
+            //Setting the same time step again (e.g. when restarting from a backup) is not a change
+            void setTimeStep(double newTimeStep)             override{if(nTimeSteps == 0 or newTimeStep != timeStep){
+                                                                          nTimeSteps += 1;
+                                                                      }
+                                                                      timeStep = newTimeStep;}
             void setSimulationTime(double newSimulationTime) override{simulationTime = newSimulationTime;}
 
             void updateDataEntry(DataEntry data){

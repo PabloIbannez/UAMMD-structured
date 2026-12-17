@@ -1,23 +1,27 @@
 SphericallyBluntedConicTip
 --------------------------
 
-The SphericallyBluntedConicTip potential models an AFM tip as a conic structure with a spherical end. This geometry is often used to represent real AFM tips more accurately than simple spherical models.
+The SphericallyBluntedConicTip potential models an AFM tip as a cone that ends in a sphere. This geometry is often used to represent real AFM tips more accurately than simple spherical models.
 
-The potential includes:
-1. Tip-sample interaction: A repulsive potential between the tip and sample particles.
-2. Tip-chip interaction: A harmonic potential representing the cantilever.
+The sphere is centered at the tip particle and its radius is the radius of that particle. The cone opens towards +z, is tangent to the sphere and has no upper end.
+
+The tip-sample interaction is the one of SphericalTip, evaluated at the distance :math:`d` to the surface of the tip. With :math:`(\rho,z)` the cylindrical coordinates of the particle relative to the tip and :math:`\theta` the half-angle of the cone:
+
+.. math::
+
+   d = \begin{cases}
+   \sqrt{\rho^2+z^2} - R_{\text{tip}} & z\cos\theta + \rho\sin\theta \le 0 \\
+   \rho\cos\theta - z\sin\theta - R_{\text{tip}} & \text{otherwise}
+   \end{cases}
+
+The tip-chip interaction and the motion of the chip are also those of SphericalTip.
 
 ----
 
 * **type**: ``AFM``, ``SphericallyBluntedConicTip``
-* **parameters**:
-  * ``sigma``: ``real``: Interaction range parameter :math:`[distance]`
-  * ``epsilon``: ``real``: Interaction strength parameter :math:`[energy]`
-  * ``K``: ``real``: Vertical spring constant of the cantilever :math:`[energy/distance^2]`
-  * ``Kxy``: ``real``: Lateral spring constant of the cantilever :math:`[energy/distance^2]`
-  * ``tipAngle``: ``real``: Half-angle of the conical part of the tip :math:`[angle]`
-  * ``tipVelocity``: ``real``: Velocity of the tip in the z-direction :math:`[distance/time]`
-  * ``startChipPosition``: ``real3``: Initial position of the chip (cantilever base) :math:`[distance]`
+* **parameters**: those of SphericalTip and
+
+  * ``tipAngle``: ``real``: Half-angle of the conical part of the tip, in radians, in the range :math:`[0,\pi/2)`
 
 Example:
 
@@ -25,19 +29,13 @@ Example:
 
    "afmTip":{
      "type":["AFM","SphericallyBluntedConicTip"],
-     "parameters":{
-       "sigma": 0.1,
-       "epsilon": 100.0,
-       "K": 10.0,
-       "Kxy": 1.0,
-       "tipAngle": 0.261799, // 15 degrees in radians
-       "tipVelocity": 0.1,
-       "startChipPosition": [0.0, 0.0, 20.0]
-     }
+     "labels":["idSet_i","idSet_j",
+               "epsilon","sigma","K","Kxy","tipAngle",
+               "tipVelocity","startChipPosition","indentationStartStep"],
+     "data":[[[0],[1,2,3],
+              1.0,1.0,1.0,10.0,0.261799,
+              -0.5,[0.0,0.0,50.0],1000]]
    }
 
-.. note::
-   This potential is particularly useful for modeling AFM tips with a more realistic geometry, allowing for accurate simulation of both normal and lateral forces during AFM experiments.
-
 .. warning::
-   The tip angle should be specified in radians. Ensure that the tip velocity and start position are consistent with your simulation time and length scales.
+   The cone has no upper end, so the box has to be large enough in z for a particle below the tip not to be seen, through the periodic boundary, as a particle above it.

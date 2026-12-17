@@ -59,6 +59,12 @@ if (BUILD_LIBRARY)
   find_package(BLAS REQUIRED)
   find_package(LAPACK REQUIRED)
 
+  # Some distributions (notably Fedora/RHEL) install the C BLAS/LAPACK
+  # headers in subdirectories instead of directly under /usr/include.
+  # Populate the cache variables consumed by UAMMD's target setup.
+  find_path(BLAS_INCLUDE_DIR NAMES cblas.h PATH_SUFFIXES openblas)
+  find_path(LAPACKE_INCLUDE_DIR NAMES lapacke.h PATH_SUFFIXES lapacke openblas)
+
   message(STATUS "BLAS libraries: ${BLAS_LIBRARIES}")
   message(STATUS "LAPACK libraries: ${LAPACK_LIBRARIES}")
   if(NOT DEFINED UAMMD_PRECISION)

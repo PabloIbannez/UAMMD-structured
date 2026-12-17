@@ -94,7 +94,7 @@ inline void from_json(const JSON_TYPE& j, double4& p) {
     p.w=double(j[3]);
 }
 
-inline nlohmann::json_pointer<nlohmann::json::basic_json::string_t>
+inline nlohmann::json::json_pointer
 path2jsonPointer(const std::vector<std::string>& path){
     std::string path_ptr = "";
 
@@ -102,6 +102,5 @@ path2jsonPointer(const std::vector<std::string>& path){
         path_ptr+="/"+p;
     }
 
-    return nlohmann::json_pointer<std::string>(path_ptr);
+    return nlohmann::json::json_pointer(path_ptr);
 }
-
