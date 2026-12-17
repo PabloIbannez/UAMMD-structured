@@ -12,6 +12,11 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
+    # Sphinx 5 needs the imghdr module, removed in Python 3.13.
+    # Keep this version in step with .readthedocs.yaml
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
     - name: Install docs dependencies
       run: |
         pip install -r docs/requirements.txt
