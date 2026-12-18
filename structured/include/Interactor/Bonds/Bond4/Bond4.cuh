@@ -316,10 +316,10 @@ struct AngularForceTransverser_{
 
 	const int selId     = selectedId[currentParticleIndex];
 
-	ParticleBondIndex id1 = (currentParticleIndex == bondParam.id_i) ? p_i :
-	                        (currentParticleIndex == bondParam.id_j) ? p_j :
-	                        (currentParticleIndex == bondParam.id_k) ? p_k :
-	                        (currentParticleIndex == bondParam.id_l) ? p_l : none;
+	ParticleBondIndex id1 = (id[currentParticleIndex] == bondParam.id_i) ? p_i :
+	                        (id[currentParticleIndex] == bondParam.id_j) ? p_j :
+	                        (id[currentParticleIndex] == bondParam.id_k) ? p_k :
+	                        (id[currentParticleIndex] == bondParam.id_l) ? p_l : none;
 
 	ParticleBondIndex id2 = (selId == bondParam.id_i) ? p_i :
 	                        (selId == bondParam.id_j) ? p_j :
@@ -518,10 +518,10 @@ struct AngularForceTransverser_{
 
 	const int selId     = selectedId[currentParticleIndex];
 
-	ParticleBondIndex id1 = (currentParticleIndex == bondParam.id_i) ? p_i :
-	                        (currentParticleIndex == bondParam.id_j) ? p_j :
-	                        (currentParticleIndex == bondParam.id_k) ? p_k :
-	                        (currentParticleIndex == bondParam.id_l) ? p_l : none;
+	ParticleBondIndex id1 = (id[currentParticleIndex] == bondParam.id_i) ? p_i :
+	                        (id[currentParticleIndex] == bondParam.id_j) ? p_j :
+	                        (id[currentParticleIndex] == bondParam.id_k) ? p_k :
+	                        (id[currentParticleIndex] == bondParam.id_l) ? p_l : none;
 
 	ParticleBondIndex id2 = (selId == bondParam.id_i) ? p_i :
 	                        (selId == bondParam.id_j) ? p_j :
